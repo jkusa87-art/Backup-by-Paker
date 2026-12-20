@@ -1,0 +1,53 @@
+{
+  "id": "backup",
+  "name": "Backup by Paker",
+  "nameEn": "Backup by Paker",
+  "repo": "jkusa87-art/Backup-by-Paker",
+  "asset": "Backup-Windows.exe",
+  "silentArgs": "/S",
+  "uninstallKey": "PakerBackup",
+  "exe": "Backup by Paker.exe",
+  "icon": "https://jkusa87-art.github.io/img/backup.png",
+  "page": "https://jkusa87-art.github.io/Backup-by-Paker/",
+  "web": "https://jkusa87-art.github.io/Backup-by-Paker/",
+  "android": {
+    "package": "io.github.jkusa87art.backup",
+    "asset": "Backup-Android.apk"
+  },
+  "about": {
+    "pl": "Kopie zapasowe plików i folderów: przyrostowe kopiowanie tylko zmian, weryfikacja sum kontrolnych, przywracanie i dziennik. Na Androidzie i w przeglądarce: archiwum ZIP wybranych plików.",
+    "en": "Backups of files and folders: incremental copying of changes only, checksum verification, restore and a log. On Android and in the browser: a ZIP archive of chosen files.",
+    "de": "Sicherungen von Dateien und Ordnern: inkrementelles Kopieren nur der Änderungen, Prüfsummenprüfung, Wiederherstellung und Protokoll. Unter Android und im Browser: ZIP-Archiv ausgewählter Dateien.",
+    "fr": "Sauvegardes de fichiers et de dossiers : copie incrémentielle des seules modifications, vérification des sommes de contrôle, restauration et journal. Sur Android et dans le navigateur : archive ZIP des fichiers choisis.",
+    "es": "Copias de seguridad de archivos y carpetas: copia incremental solo de los cambios, verificación de sumas de comprobación, restauración y registro. En Android y en el navegador: archivo ZIP de los archivos elegidos.",
+    "it": "Backup di file e cartelle: copia incrementale delle sole modifiche, verifica dei checksum, ripristino e registro. Su Android e nel browser: archivio ZIP dei file scelti.",
+    "pt": "Backups de arquivos e pastas: cópia incremental apenas das alterações, verificação de checksums, restauração e registro. No Android e no navegador: arquivo ZIP dos arquivos escolhidos.",
+    "nl": "Back-ups van bestanden en mappen: incrementeel alleen wijzigingen kopiëren, controle van controlesommen, herstel en logboek. Op Android en in de browser: ZIP-archief van gekozen bestanden.",
+    "cs": "Zálohy souborů a složek: přírůstkové kopírování jen změn, ověření kontrolních součtů, obnova a protokol. Na Androidu a v prohlížeči: archiv ZIP vybraných souborů.",
+    "sk": "Zálohy súborov a priečinkov: prírastkové kopírovanie len zmien, overenie kontrolných súčtov, obnova a protokol. Na Androide a v prehliadači: archív ZIP vybraných súborov.",
+    "uk": "Резервні копії файлів і папок: інкрементне копіювання лише змін, перевірка контрольних сум, відновлення та журнал. На Android і в браузері: ZIP-архів вибраних файлів.",
+    "ru": "Резервные копии файлов и папок: инкрементальное копирование только изменений, проверка контрольных сумм, восстановление и журнал. На Android и в браузере: ZIP-архив выбранных файлов.",
+    "tr": "Dosya ve klasör yedekleri: yalnızca değişiklikleri kopyalayan artımlı yedekleme, sağlama toplamı doğrulaması, geri yükleme ve günlük. Android’de ve tarayıcıda: seçilen dosyaların ZIP arşivi.",
+    "zh": "文件和文件夹备份：仅复制更改的增量备份、校验和验证、还原与日志。Android 和浏览器中：所选文件的 ZIP 压缩包。"
+  },
+  "platforms": {
+    "pl": "Windows · Android · Linux · przeglądarka",
+    "en": "Windows · Android · Linux · web",
+    "de": "Windows · Android · Linux · Web",
+    "fr": "Windows · Android · Linux · web",
+    "es": "Windows · Android · Linux · web",
+    "it": "Windows · Android · Linux · web",
+    "pt": "Windows · Android · Linux · web",
+    "nl": "Windows · Android · Linux · web",
+    "cs": "Windows · Android · Linux · prohlížeč",
+    "sk": "Windows · Android · Linux · prehliadač",
+    "uk": "Windows · Android · Linux · браузер",
+    "ru": "Windows · Android · Linux · браузер",
+    "tr": "Windows · Android · Linux · tarayıcı",
+    "zh": "Windows · Android · Linux · 网页版"
+  },
+  "downloads": {
+    "linux": "Backup-Linux.AppImage"
+  },
+  "category": "narzedzia"
+}
