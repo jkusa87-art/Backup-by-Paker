@@ -1,6 +1,6 @@
 {
   "name": "backup-by-paker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Backup by Paker — keeps your files safe",
   "main": "main.js",
   "author": "jkusa87-art",
