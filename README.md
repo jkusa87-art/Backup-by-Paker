@@ -1,5 +1,7 @@
 # Backup by Paker / Backup by Paker — zabezpieczy Twoje pliki
 
+[English](README.en.md)
+
 Kopie zapasowe z rodziny Paker.
 
 | Wersja | Folder | Co robi |
