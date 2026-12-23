@@ -13,3 +13,4 @@ contextBridge.exposeInMainWorld('paker', {
   jobRestore: (id) => ipcRenderer.invoke('jobRestore', id),
   onProgress: (cb) => { ipcRenderer.on('backup-progress', (_e, p) => { if (typeof cb === 'function') cb(p); }); },
 });
+contextBridge.exposeInMainWorld('pakerFolder', (a) => ipcRenderer.invoke('paker-folder', a));

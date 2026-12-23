@@ -1,6 +1,6 @@
 {
   "name": "backup-by-paker",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Backup by Paker — keeps your files safe",
   "main": "main.js",
   "author": "PakerSoft (https://pakersoft.com)",
@@ -20,7 +20,7 @@
     "productName": "Backup by Paker",
     "files": [
       "main.js",
-      "preload.js",
+      "paker-folder.js", "preload.js",
       "app/**/*",
       "build/icon.png",
       "icon.png"
