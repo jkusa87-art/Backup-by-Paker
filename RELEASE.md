@@ -1,7 +1,5 @@
-## backup 0.1.17
+## backup 0.1.18
 
-- Nowy przycisk „Jak to działa”: krótkie instrukcje z prawdziwymi ekranami programu, do obejrzenia lub przeczytania, w 14 językach.
-- Proponowana nazwa archiwum ZIP jest w języku programu.
+Obsługa pilota telewizora: strzałki przechodzą po przyciskach, pomarańczowa ramka pokazuje, gdzie jesteś, a program ma kafelek na ekranie głównym Android TV. Koperta „Prześlij uwagi” jest dokładnie na środku kółka.
 
-- New “How it works” button: short guides with real app screens, to watch or read, in 14 languages.
-- The suggested ZIP file name is in the app's language.
+TV remote support: arrows move between buttons, an orange frame shows where you are, and the app has a tile on the Android TV home screen. The “Send feedback” envelope is exactly in the middle of its circle.
