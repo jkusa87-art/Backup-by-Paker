@@ -9,6 +9,9 @@
   const CODES = ["en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh"];
   const TAGLINE_KEY = "zabezpieczy Twoje pliki";
   const D = {
+    "kopia": ["backup", "sicherung", "sauvegarde", "copia", "backup", "backup", "back-up", "zaloha", "zaloha", "копія", "копия", "yedek", "备份"],
+    "Jak to działa": ["How it works", "So funktioniert es", "Comment ça marche", "Cómo funciona", "Come funziona", "Como funciona", "Zo werkt het", "Jak to funguje", "Ako to funguje", "Як це працює", "Как это работает", "Nasıl çalışır", "使用方法"],
+    "Do obejrzenia instrukcji potrzebny jest internet.": ["You need an internet connection to view the guide.", "Für die Anleitung wird eine Internetverbindung benötigt.", "Une connexion Internet est nécessaire pour voir le guide.", "Necesitas conexión a Internet para ver la guía.", "Per vedere la guida serve una connessione a Internet.", "É preciso internet para ver o guia.", "Voor de uitleg is een internetverbinding nodig.", "K zobrazení návodu je potřeba internet.", "Na zobrazenie návodu je potrebný internet.", "Для перегляду інструкції потрібен інтернет.", "Для просмотра инструкции нужен интернет.", "Kılavuzu görmek için internet gerekir.", "查看指南需要联网。"],
     "Język": ["Language", "Sprache", "Langue", "Idioma", "Lingua", "Idioma", "Taal", "Jazyk", "Jazyk", "Мова", "Язык", "Dil", "语言"],
     "Zapisz": ["Save", "Speichern", "Enregistrer", "Guardar", "Salva", "Salvar", "Opslaan", "Uložit", "Uložiť", "Зберегти", "Сохранить", "Kaydet", "保存"],
     "Otwórz…": ["Open…", "Öffnen…", "Ouvrir…", "Abrir…", "Apri…", "Abrir…", "Openen…", "Otevřít…", "Otvoriť…", "Відкрити…", "Открыть…", "Aç…", "打开…"],

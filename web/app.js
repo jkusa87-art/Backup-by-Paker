@@ -30,6 +30,7 @@
     <button class="mtab on" id="tabJobs" role="tab" aria-selected="true">${T('Zadania')}</button>
     <button class="mtab" id="tabZip" role="tab" aria-selected="false">${T('Archiwum ZIP')}</button>
     <button class="mtab" id="tabLog" role="tab" aria-selected="false">${T('Dziennik')}</button>
+    <button class="mtab" id="howTo" type="button">${T('Jak to działa')}</button>
   </nav>
 
   <div class="page" id="pgJobs">
@@ -87,6 +88,18 @@
     if (k === 'Log') renderLog();
   }
   for (const k of Object.keys(TABS)) $('#tab' + k).onclick = () => showTab(k);
+
+  /* ====================== instrukcja „Jak to działa” (wspólna: pakersoft.com/pomoc) ====================== */
+  $('#howTo').onclick = () => {
+    const title = T('Jak to działa');
+    if (!navigator.onLine) { toast(T('Do obejrzenia instrukcji potrzebny jest internet.')); return; }
+    const g = !desktop || !$('#pgZip').hidden ? 3 : 0;
+    const d = document.createElement('div'); d.className = 'guide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', title);
+    d.innerHTML = `<div class="gbox"><div class="ghead"><h2>${title}</h2><button class="btn sm" aria-label="${T('Zamknij')}">✕</button></div><iframe title="${title}" src="https://pakersoft.com/pomoc/?app=backup&amp;embed=1&amp;g=${g}&amp;lang=${LANG}&amp;theme=${document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'}"></iframe></div>`;
+    const key = (e) => { if (e.key === 'Escape') close(); }, close = () => { d.remove(); document.removeEventListener('keydown', key); $('#howTo').focus(); };
+    document.addEventListener('keydown', key); d.onclick = (e) => { if (e.target === d || e.target.closest('.ghead .btn')) close(); };
+    document.body.appendChild(d); $('.ghead .btn', d).focus();
+  };
 
   /* ====================== dziennik ====================== */
   let LOG = store.get('log', []);
@@ -218,7 +231,7 @@
   window.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); drop.classList.add('over'); } });
   window.addEventListener('dragleave', () => drop.classList.remove('over'));
   window.addEventListener('drop', (e) => { drop.classList.remove('over'); if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); if ($('#pgZip').hidden) showTab('Zip'); addFiles([...e.dataTransfer.files]); } });
-  $('#zName').value = 'kopia-' + B.stamp() + '.zip';
+  $('#zName').value = T('kopia') + '-' + B.stamp() + '.zip';
 
   async function saveBytes(bytes, name, mime) {
     if (desktop) { const r = await window.paker.saveAs(name, b64(bytes)); return !!r; }
@@ -232,13 +245,13 @@
     zErr('');
     if (!picks.length) { zErr(T('Dodaj pliki do archiwum.')); return; }
     if (total() > LIMIT) { zErr(T('Za dużo danych na raz (limit: {s}).', { s: B.fmtBytes(LIMIT) })); return; }
-    let name = B.safeName($('#zName').value, 'kopia'); if (!/\.zip$/i.test(name)) name += '.zip';
+    let name = B.safeName($('#zName').value, T('kopia')); if (!/\.zip$/i.test(name)) name += '.zip';
     $('#zMake').disabled = true; $('#zBar').hidden = false; $('#zBar').value = 0;
     try {
       const entries = [];
       for (let i = 0; i < picks.length; i++) { const f = picks[i].file; entries.push({ name: picks[i].name, data: new Uint8Array(await f.arrayBuffer()), mtime: f.lastModified }); $('#zBar').value = Math.round((i + 1) * 40 / picks.length); }
       const zip = await B.makeZip(entries, { compress: $('#zComp').checked, onProgress: (d, n) => { $('#zBar').value = 40 + Math.round(d * 60 / n); } });
-      if (await saveBytes(zip, name, 'application/zip')) { log('ok', T('Utworzono archiwum {n}: {c} plików, {s}', { n: name, c: entries.length, s: B.fmtBytes(zip.length) })); toast(T('Zapisano')); $('#zName').value = 'kopia-' + B.stamp() + '.zip'; }
+      if (await saveBytes(zip, name, 'application/zip')) { log('ok', T('Utworzono archiwum {n}: {c} plików, {s}', { n: name, c: entries.length, s: B.fmtBytes(zip.length) })); toast(T('Zapisano')); $('#zName').value = T('kopia') + '-' + B.stamp() + '.zip'; }
     } catch (e) { zErr(e && e.message === 'too-big' ? T('Archiwum jest za duże (limit ZIP: ok. 4 GB).') : T('Nie udało się utworzyć archiwum.')); log('err', T('Nie udało się utworzyć archiwum.') + ' ' + ((e && e.message) || '')); }
     $('#zMake').disabled = false; $('#zBar').hidden = true;
   };

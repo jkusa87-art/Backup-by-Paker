@@ -1,5 +1,7 @@
-## backup 0.1.16
+## backup 0.1.17
 
-Android: pas przy aparacie, pasek stanu i przyciski systemu zawsze mają kolor programu, także na ekranie wyboru języka i po zmianie trybu jasny / ciemny.
+- Nowy przycisk „Jak to działa”: krótkie instrukcje z prawdziwymi ekranami programu, do obejrzenia lub przeczytania, w 14 językach.
+- Proponowana nazwa archiwum ZIP jest w języku programu.
 
-Android: the strip beside the camera, the status bar and the system buttons always match the app's colour, also on the language screen and after switching light / dark mode.
+- New “How it works” button: short guides with real app screens, to watch or read, in 14 languages.
+- The suggested ZIP file name is in the app's language.
