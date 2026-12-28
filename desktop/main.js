@@ -101,7 +101,8 @@ else {
     const out = [], stack = [''];
     while (stack.length) {
       const rel = stack.pop(), dir = path.join(root, rel);
-      let ents; try { ents = await fs.promises.readdir(dir, { withFileTypes: true }); } catch (e) { continue; }
+      // An unreadable directory is not an empty directory: abort planning before any mirror moves.
+      const ents = await fs.promises.readdir(dir, { withFileTypes: true });
       for (const d of ents) {
         const r = rel ? rel + '/' + d.name : d.name;
         if (skipSpecial && (d.name === DELETED || d.name === MANIFEST || d.name.endsWith(TMP))) continue;
@@ -109,7 +110,10 @@ else {
         if (res && B.isExcluded(r, res)) continue;
         if (d.isDirectory()) stack.push(r);
         else if (d.isFile()) {
-          try { const st = await fs.promises.stat(path.join(root, r)); out.push({ rel: r, size: st.size, mtimeMs: Math.floor(st.mtimeMs) }); } catch (e) { /* plik zniknął */ }
+          // An incomplete inventory must never be treated as an authoritative mirror snapshot.
+          const st = await fs.promises.lstat(path.join(root, r));
+          if (!st.isFile() || st.isSymbolicLink()) throw new Error('inventory-changed');
+          out.push({ rel: r, size: st.size, mtimeMs: Math.floor(st.mtimeMs) });
           if (out.length > 2000000) throw new Error('too-many-files');
         }
       }
@@ -188,6 +192,7 @@ else {
         const todo = pl.copy.concat(pl.update), bySrc = new Map(src.map(f => [f.rel, f]));
         sum.skipped += pl.skip;
         const total = todo.length, bytesTotal = pl.bytes; let done = 0, bytesDone = 0;
+        const errorsBeforeCopy = sum.errors.length;
         const hashes = {};
         if (dry) { sum.copied += pl.copy.length; sum.updated += pl.update.length; sum.bytes += pl.bytes; sum.removed += j.mode === 'mirror' ? pl.extra.length : 0; continue; }
         for (const rel of todo) {
@@ -202,7 +207,8 @@ else {
           done++; bytesDone += f.size;
           send({ phase: 'copy', name: tg.name, done, total, bytesDone, bytesTotal, current: rel });
         }
-        if (j.mode === 'mirror' && pl.extra.length) {
+        // Preserve existing destination files if copying this source was incomplete.
+        if (j.mode === 'mirror' && pl.extra.length && sum.errors.length === errorsBeforeCopy) {
           const stamp = B.stamp();
           for (const rel of pl.extra) {
             if (st.cancel) throw new Error('cancelled');
