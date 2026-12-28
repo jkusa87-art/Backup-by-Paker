@@ -1,6 +1,5 @@
 const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session } = require('electron');
 const path = require('path');
-const saveDir = require('./paker-folder')('Backup', 'Backup'); // Pulpit/Paker/<nazwa>, do zmiany w ustawieniach
 const fs = require('fs');
 const crypto = require('crypto');
 const { pathToFileURL } = require('url');
@@ -9,6 +8,7 @@ const os = require('os');
 const APP_URL = pathToFileURL(path.join(__dirname, 'app', 'index.html')).href;
 let win = null;
 const trusted = e => win && !win.isDestroyed() && e.sender === win.webContents && e.senderFrame === win.webContents.mainFrame && e.senderFrame.url === APP_URL;
+const saveDir = require('./paker-folder')('Backup', 'Backup', null, trusted); // Pulpit/Paker/<nazwa>, do zmiany w ustawieniach
 const trustedWC = wc => win && !win.isDestroyed() && wc === win.webContents && wc.getURL() === APP_URL;
 
 /* Pliki wybrane przez użytkownika w oknach dialogowych dostają krótkotrwały żeton; zapis „w to samo miejsce”
