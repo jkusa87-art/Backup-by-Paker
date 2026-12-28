@@ -26,7 +26,7 @@ const { _electron }=require('playwright-core');
   assert.equal(await fs.readFile(path.join(target,'old.txt'),'utf8'),'old synthetic');
   // Simulate an OS enumeration failure in one synthetic source subtree only.
   // Real file copying/verification/restore remain native; no real user folders.
-  await app.evaluate((_,blocked)=>{ const f=require('node:fs'), pt=require('node:path');const orig=f.promises.readdir;globalThis.__restoreRead=()=>{f.promises.readdir=orig;};f.promises.readdir=async function(p,...a){if(pt.resolve(p)===pt.resolve(blocked)){const e=new Error('fixture-enumeration-denied');e.code='EACCES';throw e;}return orig.call(this,p,...a);};},path.join(src,'sub'));
+  await app.evaluate((_,blocked)=>{ const f=process.getBuiltinModule('fs'), pt=process.getBuiltinModule('path');const orig=f.promises.readdir;globalThis.__restoreRead=()=>{f.promises.readdir=orig;};f.promises.readdir=async function(p,...a){if(pt.resolve(p)===pt.resolve(blocked)){const e=new Error('fixture-enumeration-denied');e.code='EACCES';throw e;}return orig.call(this,p,...a);};},path.join(src,'sub'));
   try {r=await run(false);assert.ok(r.errors.length>0,JSON.stringify(r));assert.equal(r.removed,0);assert.equal(await fs.readFile(path.join(target,'old.txt'),'utf8'),'old synthetic');assert.equal(await fs.readFile(path.join(target,'sub','keep.txt'),'utf8'),'keep synthetic');}
   finally{await app.evaluate(()=>globalThis.__restoreRead());}
   // A normal subsequent run still moves the genuinely removed file to the recovery folder.
