@@ -27,7 +27,7 @@
           "uses": "actions/checkout@v4",
           "with": {
             "persist-credentials": false,
-            "ref": "94a0c82935bcf4ffda520c3a5fe3c66c972d5b8d"
+            "ref": "3eb27c02c5be87be50f8aa9dbf2e9f55de97ac89"
           }
         },
         {
@@ -39,7 +39,7 @@
         {
           "name": "Test actual sandboxed desktop with synthetic folders only",
           "shell": "pwsh",
-          "run": "$ErrorActionPreference='Stop'\n$fixture=Join-Path $env:RUNNER_TEMP 'backup-native-fixture'\nNew-Item -ItemType Directory -Force $fixture | Out-Null\nPush-Location $fixture\ntry {\n npm init -y | Out-Null\n if($LASTEXITCODE -ne 0){throw 'Fixture init failed'}\n npm install --save-exact --ignore-scripts --no-audit --no-fund electron@45.8.2 playwright-core@1.58.2\n if($LASTEXITCODE -ne 0){throw 'Fixture install failed'}\n npm audit --json | Set-Content -Encoding utf8 (Join-Path $env:GITHUB_WORKSPACE 'review-native-fixture-audit.json')\n if($LASTEXITCODE -ne 0){throw 'Fixture audit failed'}\n node node_modules/electron/install.js\n if($LASTEXITCODE -ne 0){throw 'Electron binary install failed'}\n if((node -p \"require('electron/package.json').version\") -ne '45.8.2'){throw 'Unexpected runtime'}\n} finally {Pop-Location}\n$env:NODE_PATH=Join-Path $fixture 'node_modules'\nnode desktop/sync.js\nif($LASTEXITCODE -ne 0){throw 'Sync failed'}\nnode --check desktop/main.js\nif($LASTEXITCODE -ne 0){throw 'Main syntax error'}\nnode --check tests/store-native-backup.cjs\nif($LASTEXITCODE -ne 0){throw 'Test syntax error'}\nnode tests/store-native-backup.cjs\nif($LASTEXITCODE -ne 0){throw 'Native backup regression failed'}\nWrite-Host 'Review-only source 94a0c82935bcf4ffda520c3a5fe3c66c972d5b8d; no MSIX or publication.'"
+          "run": "$ErrorActionPreference='Stop'\n$fixture=Join-Path $env:RUNNER_TEMP 'backup-native-fixture'\nNew-Item -ItemType Directory -Force $fixture | Out-Null\nPush-Location $fixture\ntry {\n npm init -y | Out-Null\n if($LASTEXITCODE -ne 0){throw 'Fixture init failed'}\n npm install --save-exact --ignore-scripts --no-audit --no-fund electron@45.8.2 playwright-core@1.58.2\n if($LASTEXITCODE -ne 0){throw 'Fixture install failed'}\n npm audit --json | Set-Content -Encoding utf8 (Join-Path $env:GITHUB_WORKSPACE 'review-native-fixture-audit.json')\n if($LASTEXITCODE -ne 0){throw 'Fixture audit failed'}\n node node_modules/electron/install.js\n if($LASTEXITCODE -ne 0){throw 'Electron binary install failed'}\n if((node -p \"require('electron/package.json').version\") -ne '45.8.2'){throw 'Unexpected runtime'}\n} finally {Pop-Location}\n$env:NODE_PATH=Join-Path $fixture 'node_modules'\nnode desktop/sync.js\nif($LASTEXITCODE -ne 0){throw 'Sync failed'}\nnode --check desktop/main.js\nif($LASTEXITCODE -ne 0){throw 'Main syntax error'}\nnode --check tests/store-native-backup.cjs\nif($LASTEXITCODE -ne 0){throw 'Test syntax error'}\nnode tests/store-native-backup.cjs\nif($LASTEXITCODE -ne 0){throw 'Native backup regression failed'}\nWrite-Host 'Review-only source 3eb27c02c5be87be50f8aa9dbf2e9f55de97ac89; no MSIX or publication.'"
         },
         {
           "uses": "actions/upload-artifact@v4",
