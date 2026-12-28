@@ -25,6 +25,7 @@ Zawsze najnowsza wersja. Za darmo i bez konta.
 | System | Plik |
 |---|---|
 | **Windows 10 i 11** | [`Backup-Windows.exe`](https://github.com/jkusa87-art/Backup-by-Paker/releases/latest/download/Backup-Windows.exe) |
+| **Windows 7, 8.1 i komputery 32-bitowe** (wersja testowa) | [`Backup-Windows7.exe`](https://github.com/jkusa87-art/Backup-by-Paker/releases/latest/download/Backup-Windows7.exe) |
 | **Android** | [`Backup-Android.apk`](https://github.com/jkusa87-art/Backup-by-Paker/releases/latest/download/Backup-Android.apk) |
 | **Linux** | [`Backup-Linux.AppImage`](https://github.com/jkusa87-art/Backup-by-Paker/releases/latest/download/Backup-Linux.AppImage) |
 
