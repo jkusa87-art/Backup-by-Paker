@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('paker', {
   write: (token, data) => ipcRenderer.invoke('write', token, data),
   pickFolder: () => ipcRenderer.invoke('pickFolder'),
   jobs: () => ipcRenderer.invoke('jobsList'),
+  jobDraft: (l) => ipcRenderer.invoke('jobDraft', l),
   jobSave: (j) => ipcRenderer.invoke('jobSave', j),
   jobDelete: (id) => ipcRenderer.invoke('jobDelete', id),
   jobRun: (id, o) => ipcRenderer.invoke('jobRun', id, o),

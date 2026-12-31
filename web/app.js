@@ -150,6 +150,16 @@
     $('#jFormCard').hidden = true; edit = null; await loadJobs(); toast(T('Zapisano'));
   };
 
+  /* aktualizacja otwartego programu (desktop/praca.js): wraca zakładka i zadanie w trakcie edycji */
+  const formNow = () => Object.assign({}, edit, { name: $('#jName').value, mode: $('#jMode').value, verify: $('#jVerify').checked, excludes: $('#jEx').value, autoEvery: $('#jAuto').value });
+  if (desktop) {
+    window.pakerZapiszPrace = () => (busy || picks.length ? false : { tab: Object.keys(TABS).find((k) => !$('#' + TABS[k]).hidden), edit: edit ? formNow() : null });
+    window.pakerWroc = async (k) => {
+      if (TABS[k.tab]) showTab(k.tab); if (!k.edit) return;
+      if (window.paker.jobDraft) await window.paker.jobDraft(k.edit.sources.concat([k.edit.dest])); await loadJobs(); const j = jobs.find((x) => x.id === k.edit.id); openForm(j || null); edit = k.edit;
+      $('#jName').value = edit.name; $('#jMode').value = edit.mode; $('#jVerify').checked = !!edit.verify; $('#jEx').value = edit.excludes; $('#jAuto').value = edit.autoEvery; renderForm();
+    };
+  }
   function setBusy(on) { busy = on; $('#jRunCard').hidden = !on; for (const b of document.querySelectorAll('#jList [data-a]')) b.disabled = on; if (on) { $('#jBar').value = 0; $('#jTxt').textContent = ''; } }
   if (desktop) window.paker.onProgress((p) => {
     if (!p) return;

@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session } = require('electron');
 require('./menu-pol.js'); // Wklej pod prawym przyciskiem
+const idle = require('./zajete.js'); // przed pierwszym ipcMain.handle
 const path = require('path');
 const saveDir = require('./paker-folder')('Backup', 'Backup'); // Pulpit/Paker/<nazwa>, do zmiany w ustawieniach
 const fs = require('fs');
@@ -161,6 +162,8 @@ else {
     granted.add(r.filePaths[0]);
     return { path: r.filePaths[0], name: path.basename(r.filePaths[0]) || r.filePaths[0] };
   });
+  /* zadanie w trakcie edycji wraca po aktualizacji programu razem z folderami, które użytkownik wskazał przed nią */
+  ipcMain.handle('jobDraft', async (e, l) => { if (!trusted(e) || !Array.isArray(l)) return false; let k = null; try { k = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'wznow.json'), 'utf8')).work.edit; } catch (x) { return false; } for (const p of k ? k.sources.concat([k.dest]) : []) if (p && l.includes(p) && await isDir(p)) granted.add(p); return true; });
   ipcMain.handle('jobsList', (e) => trusted(e) ? jobs : []);
   ipcMain.handle('jobSave', async (e, j) => {
     if (!trusted(e)) return { error: 'untrusted' };
@@ -301,6 +304,8 @@ else {
     session.defaultSession.setPermissionRequestHandler((wc, permission, cb, details) => { cb(false) });
     session.defaultSession.setPermissionCheckHandler((wc, permission, origin, details) => { return false; });
     createWindow();
+    const work = require('./praca.js')({ app, window: () => win, idle, may: () => !running }); work.restore(); // aktualizacja otwartego programu
+    require('./wznowienie.js')(app, work.save);
   });
   app.on('window-all-closed', () => app.quit());
 }

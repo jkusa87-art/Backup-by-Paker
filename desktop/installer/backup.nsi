@@ -4,7 +4,7 @@ ManifestDPIAware true
 !define APPNAME "Backup by Paker"
 !define EXE "Backup by Paker.exe"
 !ifndef VERSION
-  !define VERSION "0.1.21"
+  !define VERSION "0.1.22"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "dist\win-unpacked"
@@ -39,6 +39,7 @@ VIAddVersionKey "CompanyName" "Paker"
 !endif
 !include "nsDialogs.nsh"
 !include "skroty.nsh"
+!include "wznowienie.nsh"
 
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -276,6 +277,7 @@ Section "Program" SecMain
   SectionIn RO
   SetShellVarContext all
   ; zamknij działającą wersję (aktualizacja)
+  !insertmacro PakerZapiszPrace "Backup by Paker"
   nsExec::Exec 'taskkill /im "${EXE}" /f'
   Sleep 400
   ; folder instalacji zawsze kończy się na „Backup by Paker” – odinstalowanie nie usunie cudzych plików

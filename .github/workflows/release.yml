@@ -76,6 +76,11 @@ jobs:
           Pop-Location
           Copy-Item "desktop\installer\Backup-Setup-$env:VERSION.exe" Backup-Windows.exe
           Copy-Item Backup-Windows.exe "Backup-Setup-$env:VERSION.exe"
+      - name: Aktualizacja otwartego programu
+        shell: pwsh
+        run: |
+          node tests/wznowienie.cjs; if ($LASTEXITCODE) { throw 'zapis pracy' }
+          ./tests/wznowienie.ps1 -Setup Backup-Windows.exe -Exe "$env:ProgramFiles\Backup by Paker\Backup by Paker.exe"
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: "Backup-*.exe", if-no-files-found: error }
   # Osobne wydanie 32-bitowe dla starszych Windows (7, 8.1 i nowsze). Wersja testowa: maszyny z Windows 7 tu nie ma.
