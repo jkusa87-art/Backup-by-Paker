@@ -1,5 +1,5 @@
-## Backup by Paker 0.1.22
+## Backup by Paker 0.1.23
 
-Aktualizacja przy otwartym programie: program sam się zamyka, a po aktualizacji wraca z tą samą zakładką i zadaniem w trakcie edycji. W czasie kopii, sprawdzania i przywracania odmawia.
+Program ma teraz te same kolory co pakersoft.com i pozostałe programy Paker: ten sam pomarańczowy, to samo jasne i ciemne tło. Działanie i Twoje ustawienia się nie zmieniły.
 
-Updating while the program is open: the program closes by itself and comes back with the same tab and the job you were editing. During a backup, check or restore it refuses.
+The program now uses the same colors as pakersoft.com and the other Paker programs: the same orange and the same light and dark backgrounds. How it works and your settings have not changed.
