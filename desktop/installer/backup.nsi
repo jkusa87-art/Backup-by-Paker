@@ -4,7 +4,7 @@ ManifestDPIAware true
 !define APPNAME "Backup by Paker"
 !define EXE "Backup by Paker.exe"
 !ifndef VERSION
-  !define VERSION "0.1.23"
+  !define VERSION "0.1.24"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "dist\win-unpacked"
